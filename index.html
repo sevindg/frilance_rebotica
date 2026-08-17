@@ -3,165 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Фриланс-биржа для детей | Игра-соотнесение</title>
+    <title>Rebotica | Фриланс-биржа для детей</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            user-select: none; /* чтобы перетаскивание было удобнее, но текст копировать не страшно */
+            user-select: none;
         }
 
         body {
-            background: linear-gradient(145deg, #f9e7b3 0%, #f5c542 100%);
+            background: #f0f4f8;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Comic Neue', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Emoji', cursive, sans-serif;
+            font-family: 'Segoe UI', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
             padding: 20px;
         }
 
-        /* главный контейнер игры */
         .game-container {
             max-width: 1400px;
             width: 100%;
-            background: rgba(255, 251, 235, 0.9);
-            border-radius: 72px;
-            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2), inset 0 1px 4px rgba(255, 255, 200, 0.8);
-            padding: 20px 25px 35px;
-            backdrop-filter: blur(2px);
+            background: #ffffff;
+            border-radius: 48px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.15);
+            padding: 30px 30px 40px;
             transition: all 0.2s;
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
-        h1 {
-            text-align: center;
-            font-size: 2.8rem;
-            background: linear-gradient(135deg, #1e3c72, #2b4c8a, #ffb347);
+        /* ===== ШАПКА ===== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 10px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #f0c27a;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            height: 50px;
+            width: auto;
+        }
+
+        .game-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1a2a4a, #f5a623);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 4px 4px 12px rgba(0,0,0,0.1);
-            letter-spacing: -0.5px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        h1 span {
-            background: white;
-            border-radius: 60px;
-            padding: 0 18px;
-            font-size: 2rem;
-            line-height: 1.3;
-            color: #ff914d;
-            box-shadow: 0 4px 0 #c29b3a;
+            text-align: right;
         }
 
         .sub {
             text-align: center;
-            font-size: 1.3rem;
-            color: #2d3e50;
-            background: #fff0cc;
+            font-size: 1.2rem;
+            color: #2d4059;
+            background: #fff6e5;
             display: inline-block;
             width: auto;
-            margin: 0 auto 30px;
-            padding: 6px 25px;
+            margin: 5px auto 25px;
+            padding: 8px 30px;
             border-radius: 60px;
-            box-shadow: inset 0 -2px 0 #f3c26b, 0 6px 12px rgba(0,0,0,0.05);
-            font-weight: bold;
+            box-shadow: 0 4px 0 #e6c28c;
+            font-weight: 600;
+            border: 1px solid #fad68f;
         }
 
-        /* три колонки (игровое поле) */
+        /* ===== КОЛОНКИ ===== */
         .columns {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
             justify-content: center;
-            margin: 25px 0 30px;
+            margin: 20px 0 30px;
         }
 
         .col {
             flex: 1;
             min-width: 260px;
-            background: rgba(255, 249, 225, 0.9);
-            border-radius: 48px;
+            background: #f9fcff;
+            border-radius: 32px;
             padding: 20px 15px;
-            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 24px rgba(0, 20, 40, 0.08);
             transition: transform 0.2s ease;
-            border: 3px solid #ffe2a4;
+            border: 2px solid #e8edf4;
         }
 
         .col:hover {
-            transform: translateY(-6px);
+            transform: translateY(-4px);
+            border-color: #f5c542;
         }
 
         .col-header {
-            font-size: 2rem;
-            font-weight: bold;
+            font-size: 1.7rem;
+            font-weight: 700;
             text-align: center;
-            padding: 12px 0;
-            background: #fff1cf;
-            border-radius: 50px;
-            margin-bottom: 25px;
-            color: #2f4858;
-            box-shadow: 0 5px 0 #e9c482;
+            padding: 10px 0;
+            background: #fff1d6;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            color: #1a2a4a;
+            box-shadow: 0 4px 0 #dbaa6b;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
+            border: 1px solid #fad68f;
         }
 
         .col-header span {
-            font-size: 2rem;
+            font-size: 1.7rem;
         }
 
-        /* Список действий (слота) внутри колонки */
         .slot-list {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            min-height: 320px;
+            gap: 12px;
+            min-height: 280px;
         }
 
         .action-slot {
-            background: #fef7e8;
-            border-radius: 100px;
+            background: #ffffff;
+            border-radius: 60px;
             padding: 12px 18px;
-            font-size: 1.1rem;
-            font-weight: bold;
+            font-size: 1rem;
+            font-weight: 600;
             text-align: center;
-            color: #3b2a1f;
-            border: 2px dashed #ffb45e;
+            color: #2d4059;
+            border: 2px dashed #c5d0de;
             transition: all 0.1s ease;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background-color: #fff5e6;
+            background-color: #fafcff;
         }
 
-        /* Стиль для заполненных слотов (элементы которые уже помещены) */
         .action-slot.filled {
-            background: #cbe6fe;
-            border: 3px solid #2e86c1;
+            background: #e3f0fa;
+            border: 2px solid #4a8db7;
             color: #0a2f44;
-            box-shadow: 0 5px 0 #9bb7d4;
+            box-shadow: 0 4px 0 #b0c9dd;
             cursor: default;
             justify-content: space-between;
         }
 
         .action-slot.filled span.emoji {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
         }
 
         .remove-btn {
-            background: #ff866b;
+            background: #ff7a5c;
             border: none;
             border-radius: 40px;
             width: 28px;
@@ -174,32 +180,32 @@
             align-items: center;
             justify-content: center;
             transition: 0.1s;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
         }
 
         .remove-btn:hover {
-            background: #e05a3a;
+            background: #d94f3a;
             transform: scale(1.05);
         }
 
-        /* Банк заданий (карточки которые перетаскиваются и кликаются) */
+        /* ===== БАНК КАРТОЧЕК ===== */
         .bank {
-            background: #ffe3ab;
-            border-radius: 58px;
-            padding: 18px 20px;
+            background: #f5f9ff;
+            border-radius: 40px;
+            padding: 20px 20px;
             margin-top: 10px;
-            box-shadow: inset 0 0 0 3px #fff0cf, 0 12px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: inset 0 0 0 2px #e8edf4, 0 8px 20px rgba(0, 0, 0, 0.04);
         }
 
         .bank-title {
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             text-align: center;
-            font-weight: bold;
+            font-weight: 700;
             display: flex;
             justify-content: center;
             gap: 12px;
-            margin-bottom: 20px;
-            color: #4d2f14;
+            margin-bottom: 18px;
+            color: #1a2a4a;
         }
 
         .cards-grid {
@@ -210,35 +216,27 @@
         }
 
         .card {
-            background: #fffaee;
+            background: #ffffff;
             border-radius: 60px;
-            padding: 12px 20px;
-            font-size: 1rem;
-            font-weight: bold;
-            color: #2c3e2f;
-            box-shadow: 0 6px 0 #d9b15c;
+            padding: 12px 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a2a4a;
+            box-shadow: 0 5px 0 #d4dce8;
             transition: 0.07s linear;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            border: 1px solid #fad98b;
+            border: 1px solid #dce4ef;
         }
 
         .card:active {
             transform: translateY(3px);
-            box-shadow: 0 2px 0 #d9b15c;
+            box-shadow: 0 2px 0 #d4dce8;
         }
 
-        .card.disabled-card {
-            opacity: 0.4;
-            transform: none;
-            pointer-events: none;
-            filter: grayscale(0.1);
-            box-shadow: 0 3px 0 #b68b40;
-        }
-
-        /* кнопки управления */
+        /* ===== КНОПКИ И СООБЩЕНИЯ ===== */
         .game-controls {
             display: flex;
             justify-content: center;
@@ -248,40 +246,43 @@
         }
 
         button {
-            background: #1e6f5c;
+            background: #1a2a4a;
             border: none;
             font-family: inherit;
             font-size: 1.2rem;
-            font-weight: bold;
-            padding: 12px 28px;
-            border-radius: 50px;
+            font-weight: 700;
+            padding: 14px 34px;
+            border-radius: 60px;
             color: white;
             cursor: pointer;
             transition: 0.1s linear;
-            box-shadow: 0 6px 0 #0e4a3b;
+            box-shadow: 0 6px 0 #0d1b2e;
+            letter-spacing: 0.3px;
         }
 
         button:active {
             transform: translateY(3px);
-            box-shadow: 0 2px 0 #0e4a3b;
+            box-shadow: 0 2px 0 #0d1b2e;
         }
 
         .reset-btn {
-            background: #f08c2e;
-            box-shadow: 0 6px 0 #b45f1a;
+            background: #f5a623;
+            box-shadow: 0 6px 0 #b87a1b;
+            color: #1a2a4a;
         }
 
         .message {
             text-align: center;
-            font-size: 1.3rem;
-            font-weight: bold;
-            background: #eef4c3;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: #e3f0fa;
             border-radius: 40px;
-            padding: 10px 16px;
+            padding: 12px 22px;
             display: inline-block;
             width: auto;
             margin: 0 auto;
-            color: #2b572c;
+            color: #1a4a6a;
+            border-left: 6px solid #4a8db7;
         }
 
         .footer-message {
@@ -289,26 +290,43 @@
             margin-top: 10px;
         }
 
+        /* ===== ПОДСВЕТКА: ЗЕЛЁНЫЙ И КРАСНЫЙ ===== */
+        .action-slot.correct {
+            background: #d4edc9 !important;
+            border: 3px solid #2e7d32 !important;
+            box-shadow: 0 4px 0 #1b5e20 !important;
+        }
+
+        .action-slot.wrong {
+            background: #fde8e8 !important;
+            border: 3px solid #d32f2f !important;
+            box-shadow: 0 4px 0 #b71c1c !important;
+        }
+
+        /* ===== АДАПТИВ ===== */
         @media (max-width: 800px) {
-            .col-header { font-size: 1.6rem; }
-            .action-slot { font-size: 0.9rem; padding: 8px 12px; }
-            .card { font-size: 0.85rem; padding: 8px 16px; }
-            h1 { font-size: 2rem; }
+            .header { flex-direction: column; align-items: center; text-align: center; }
+            .game-title { font-size: 1.3rem; text-align: center; }
+            .col-header { font-size: 1.4rem; }
+            .action-slot { font-size: 0.85rem; padding: 8px 12px; }
+            .card { font-size: 0.8rem; padding: 8px 16px; }
         }
     </style>
 </head>
 <body>
 <div class="game-container">
-    <h1>
-        🧠 ФРИЛАНС-БИРЖА
-        <span>Игра "Соотнеси по колонкам!"</span>
-    </h1>
+    <div class="header">
+        <div class="logo-area">
+            <img src="logo.svg" alt="Rebotica logo" style="height: 50px; width: auto;">
+        </div>
+        <div class="game-title">🧠 ФРИЛАНС-БИРЖА</div>
+    </div>
+
     <div style="text-align: center;">
         <div class="sub">✨ Перетащи или нажми на карточку → положи в нужную колонку ✨</div>
     </div>
 
     <div class="columns" id="columnsArea">
-        <!-- колонка 1: Заказчик -->
         <div class="col" data-role="customer">
             <div class="col-header">
                 <span>1️⃣</span> ЗАКАЗЧИК <span>👔💰</span>
@@ -316,7 +334,6 @@
             <div class="slot-list" id="customerSlots"></div>
         </div>
 
-        <!-- колонка 2: Фрилансер -->
         <div class="col" data-role="freelancer">
             <div class="col-header">
                 <span>2️⃣</span> ФРИЛАНСЕР <span>💻🎨</span>
@@ -324,7 +341,6 @@
             <div class="slot-list" id="freelancerSlots"></div>
         </div>
 
-        <!-- колонка 3: Сайт (платформа) -->
         <div class="col" data-role="platform">
             <div class="col-header">
                 <span>3️⃣</span> САЙТ (ПЛАТФОРМА) <span>🌐🤝</span>
@@ -333,7 +349,6 @@
         </div>
     </div>
 
-    <!-- Банк заданий (действия) -->
     <div class="bank">
         <div class="bank-title">
             🃏📋 Перетащи (или кликни) действие в колонку 🃏📋
@@ -351,8 +366,6 @@
 </div>
 
 <script>
-    // ---- ДАННЫЕ: действия с эмодзи и принадлежность -----
-    // для удобства: и текст, и эмодзи, и правильная роль
     const actionsList = [
         { id: 0, text: "Публикует задание (например: «нарисовать логотип»)", emoji: "📌", role: "customer" },
         { id: 1, text: "Выбирает лучшего исполнителя", emoji: "👉", role: "customer" },
@@ -368,44 +381,51 @@
         { id: 11, text: "Берёт небольшую комиссию (часть денег за помощь)", emoji: "💸", role: "platform" }
     ];
 
-    // Структура для хранения размещенных карточек по колонкам
-    // customerSlotsItems: массив объектов { id, text, emoji }
     let customerItems = [];
     let freelancerItems = [];
     let platformItems = [];
-
-    // Доступные карточки (id которые еще не размещены)
     let availableIds = actionsList.map(a => a.id);
+    let isRevealed = false; // Флаг для сохранения состояния подсветки
 
-    // Ссылки на DOM-элементы
     const customerSlotsDiv = document.getElementById("customerSlots");
     const freelancerSlotsDiv = document.getElementById("freelancerSlots");
     const platformSlotsDiv = document.getElementById("platformSlots");
     const cardsContainer = document.getElementById("cardsContainer");
-    const messageDiv = document.getElementById("messageArea");
     const checkBtn = document.getElementById("checkBtn");
     const resetBtn = document.getElementById("resetBtn");
 
-    // Функция отрисовки всех слотов (списки действий) и банка карточек
-    function renderGame() {
-        // Рисуем слоты для заказчика
-        renderSlotsForRole(customerSlotsDiv, customerItems, "customer");
-        renderSlotsForRole(freelancerSlotsDiv, freelancerItems, "freelancer");
-        renderSlotsForRole(platformSlotsDiv, platformItems, "platform");
-        // Рисуем доступные карточки
-        renderAvailableCards();
-        updateMessage("", false);
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
     }
 
-    // Отрисовка конкретной колонки (слоты с действиями)
+    function getRoleName(role) {
+        if (role === "customer") return "ЗАКАЗЧИКУ";
+        if (role === "freelancer") return "ФРИЛАНСЕРУ";
+        return "САЙТУ (ПЛАТФОРМЕ)";
+    }
+
+    function updateMessage(msg, isError) {
+        const msgContainer = document.getElementById("messageArea");
+        if (!msg) {
+            msgContainer.innerHTML = `<div class="message">⭐ Сопоставь все действия с героями! ⭐</div>`;
+            return;
+        }
+        const bgColor = isError ? "#ffd1b3" : "#cbe6aa";
+        const borderColor = isError ? "#f28b5c" : "#78b83e";
+        msgContainer.innerHTML = `<div class="message" style="background: ${bgColor}; border-left: 8px solid ${borderColor};">${msg}</div>`;
+    }
+
     function renderSlotsForRole(container, itemsArray, roleKey) {
         container.innerHTML = "";
         if (itemsArray.length === 0) {
-            // пустой слот-подсказка
             const emptyHint = document.createElement("div");
             emptyHint.className = "action-slot";
-            emptyHint.style.background = "#f9eecb";
-            emptyHint.style.opacity = "0.8";
+            emptyHint.style.background = "#f5f8fc";
+            emptyHint.style.opacity = "0.7";
             emptyHint.style.fontStyle = "italic";
             emptyHint.innerText = "✨ перетащи сюда действие ✨";
             container.appendChild(emptyHint);
@@ -415,12 +435,12 @@
         itemsArray.forEach(item => {
             const slotDiv = document.createElement("div");
             slotDiv.className = "action-slot filled";
+            slotDiv.dataset.id = item.id; // Добавляем ID карточки для точного поиска при проверке
             slotDiv.innerHTML = `
                 <span class="emoji">${item.emoji || "📌"}</span>
                 <span style="flex:1; text-align:left; padding-left:6px;">${item.text}</span>
                 <button class="remove-btn" data-id="${item.id}" data-role="${roleKey}">✖</button>
             `;
-            // Обработка удаления карточки из колонки
             const removeBtn = slotDiv.querySelector(".remove-btn");
             removeBtn.addEventListener("click", (e) => {
                 e.stopPropagation();
@@ -430,7 +450,6 @@
         });
     }
 
-    // Удаление действия из конкретной колонки
     function removeActionFromRole(actionId, roleKey) {
         let sourceArray = null;
         if (roleKey === "customer") sourceArray = customerItems;
@@ -440,44 +459,39 @@
         const index = sourceArray.findIndex(i => i.id === actionId);
         if (index !== -1) {
             const removed = sourceArray.splice(index, 1)[0];
-            // Возвращаем id в доступные (если его там еще нет)
             if (!availableIds.includes(removed.id)) {
                 availableIds.push(removed.id);
             }
-            // сортируем для красоты
             availableIds.sort((a,b)=>a-b);
             renderGame();
         }
     }
 
-    // Отрисовка банка карточек (доступные действия)
     function renderAvailableCards() {
         cardsContainer.innerHTML = "";
-        // Фильтруем действия, чьи id есть в availableIds
         const availableActions = actionsList.filter(act => availableIds.includes(act.id));
         if (availableActions.length === 0) {
             const finishedMsg = document.createElement("div");
             finishedMsg.className = "card";
-            finishedMsg.style.background = "#c3e0b2";
+            finishedMsg.style.background = "#d4edc9";
             finishedMsg.style.cursor = "default";
             finishedMsg.innerHTML = "🎉 ВСЕ ЗАДАНИЯ РАЗМЕЩЕНЫ! 🎉";
             cardsContainer.appendChild(finishedMsg);
             return;
         }
 
-        availableActions.forEach(action => {
+        const shuffled = shuffleArray([...availableActions]);
+
+        shuffled.forEach(action => {
             const card = document.createElement("div");
             card.className = "card";
             card.setAttribute("data-id", action.id);
             card.setAttribute("data-role", action.role);
             card.innerHTML = `${action.emoji} ${action.text}`;
-            // Добавляем обработчик клика - размещение в правильную колонку (автоматически)
             card.addEventListener("click", (e) => {
                 e.stopPropagation();
-                // Размещаем в соответствии с правильной ролью из action.role
                 addActionToCorrectColumn(action.id);
             });
-            // Для перетаскивания (draggable) добавим поддержку, чтобы было еще веселее!
             card.setAttribute("draggable", "true");
             card.addEventListener("dragstart", (e) => {
                 e.dataTransfer.setData("text/plain", JSON.stringify({ id: action.id, role: action.role }));
@@ -486,16 +500,14 @@
             cardsContainer.appendChild(card);
         });
 
-        // Добавляем обработку дропа на колонках
         setupDragAndDrop();
     }
 
-    // Функция добавления действия (по id) в колонку, соответствующую его правильной роли.
     function addActionToCorrectColumn(actionId) {
         const action = actionsList.find(a => a.id === actionId);
         if (!action) return;
         if (!availableIds.includes(actionId)) {
-            updateMessage("⏳ Это действие уже размещено! Удали из колонки, чтобы переместить.", true);
+            updateMessage("⏳ Это действие уже размещено!", true);
             return;
         }
 
@@ -504,20 +516,12 @@
         else if (action.role === "freelancer") targetArray = freelancerItems;
         else if (action.role === "platform") targetArray = platformItems;
 
-        // Добавляем в нужный массив
         targetArray.push({ id: action.id, text: action.text, emoji: action.emoji });
-        // Удаляем из доступных
         const indexAvail = availableIds.indexOf(actionId);
         if (indexAvail !== -1) availableIds.splice(indexAvail, 1);
         renderGame();
-        updateMessage(`✔️ Добавлено: ${action.emoji} ${action.text.substring(0, 40)}`, false);
-        setTimeout(() => {
-            if (document.querySelector("#messageArea .message")?.innerText.includes("✔️"))
-                updateMessage("", false);
-        }, 1200);
     }
 
-    // Функция для обработки перетаскивания
     function setupDragAndDrop() {
         const cols = document.querySelectorAll('.col');
         cols.forEach(col => {
@@ -533,95 +537,108 @@
                 try {
                     dragInfo = JSON.parse(rawData);
                 } catch (error) { return; }
-                const { id, role: draggedFromRole } = dragInfo;
+                const { id } = dragInfo;
                 const action = actionsList.find(a => a.id === id);
                 if (!action) return;
-                // проверяем, что карточка сейчас доступна (еще не размещена)
                 if (!availableIds.includes(id)) {
-                    updateMessage("❌ Это действие уже на поле! Удалите из колонки и попробуйте снова.", true);
+                    updateMessage("❌ Это действие уже на поле!", true);
                     return;
                 }
-                // Определяем, на какую колонку уронили
-                let targetRole = null;
-                if (col.getAttribute("data-role") === "customer") targetRole = "customer";
-                else if (col.getAttribute("data-role") === "freelancer") targetRole = "freelancer";
-                else if (col.getAttribute("data-role") === "platform") targetRole = "platform";
-
-                if (targetRole !== action.role) {
-                    updateMessage(`🤔 Ой! «${action.emoji} ${action.text.substring(0, 35)}…» относится к колонке ${getRoleName(action.role)}. Попробуй еще!`, true);
-                    return;
-                }
-                // Добавляем в целевую колонку (правильную)
-                addActionToCorrectColumn(id);
+                let targetRole = col.getAttribute("data-role");
+                addActionToColumnById(id, targetRole);
             });
         });
     }
 
-    function getRoleName(role) {
-        if (role === "customer") return "ЗАКАЗЧИКУ";
-        if (role === "freelancer") return "ФРИЛАНСЕРУ";
-        return "САЙТУ (ПЛАТФОРМЕ)";
+    function addActionToColumnById(actionId, targetRole) {
+        const action = actionsList.find(a => a.id === actionId);
+        if (!action) return;
+        if (!availableIds.includes(actionId)) return;
+
+        let targetArray = null;
+        if (targetRole === "customer") targetArray = customerItems;
+        else if (targetRole === "freelancer") targetArray = freelancerItems;
+        else if (targetRole === "platform") targetArray = platformItems;
+        else return;
+
+        targetArray.push({ id: action.id, text: action.text, emoji: action.emoji });
+        const indexAvail = availableIds.indexOf(actionId);
+        if (indexAvail !== -1) availableIds.splice(indexAvail, 1);
+        renderGame();
     }
 
-    // Проверка: все ли действия распределены верно (и все ли места заняты? Изначально все действия должны быть размещены)
+    function applyHighlights() {
+        document.querySelectorAll('.action-slot.correct').forEach(el => el.classList.remove('correct'));
+        document.querySelectorAll('.action-slot.wrong').forEach(el => el.classList.remove('wrong'));
+
+        const checkItems = (itemsArray, expectedRole) => {
+            itemsArray.forEach(item => {
+                const orig = actionsList.find(a => a.id === item.id);
+                const isCorrect = orig && orig.role === expectedRole;
+
+                const slot = document.querySelector(`.action-slot.filled[data-id="${item.id}"]`);
+                if (slot) {
+                    if (isCorrect) {
+                        slot.classList.add('correct');
+                    } else {
+                        slot.classList.add('wrong');
+                    }
+                }
+            });
+        };
+
+        checkItems(customerItems, 'customer');
+        checkItems(freelancerItems, 'freelancer');
+        checkItems(platformItems, 'platform');
+    }
+
     function checkAllMatches() {
-        const totalActionsCount = actionsList.length;
-        const placedCount = customerItems.length + freelancerItems.length + platformItems.length;
-        if (placedCount !== totalActionsCount) {
-            updateMessage(`📦 Осталось разместить ${totalActionsCount - placedCount} действий! Перетащи все карточки в колонки.`, true);
+        isRevealed = true; // Включаем режим сохранения проверки
+        applyHighlights();
+
+        const total = actionsList.length;
+        const placed = customerItems.length + freelancerItems.length + platformItems.length;
+        
+        let hasError = document.querySelectorAll('.action-slot.wrong').length > 0;
+
+        if (placed !== total) {
+            updateMessage(`📦 Осталось разместить ещё ${total - placed} действий! Верные ответы уже подсвечены зелёным.`, true);
             return;
         }
-        // Дополнительная проверка: соответствие ролей (по факту мы уже добавляли только в правильные, но всё же)
-        let errors = [];
-        for (let item of customerItems) {
-            const orig = actionsList.find(a => a.id === item.id);
-            if (orig && orig.role !== "customer") errors.push(item.text);
-        }
-        for (let item of freelancerItems) {
-            const orig = actionsList.find(a => a.id === item.id);
-            if (orig && orig.role !== "freelancer") errors.push(item.text);
-        }
-        for (let item of platformItems) {
-            const orig = actionsList.find(a => a.id === item.id);
-            if (orig && orig.role !== "platform") errors.push(item.text);
-        }
-        if (errors.length > 0) {
-            updateMessage(`⚠️ Найдены ошибки: некоторые действия не в своих колонках! Удали их ✖ и перемести верно.`, true);
+
+        if (hasError) {
+            updateMessage(`⚠️ Есть ошибки! Правильные ответы зелёные, а ошибки подсвечены красным. Исправь их!`, true);
         } else {
-            updateMessage(`🎉✨ МОЛОДЕЦ! Всё распределил правильно! ✨🎉 Заказчик, фрилансер и сайт работают как часы! 🚀`, false);
+            updateMessage(`🎉✨ МОЛОДЕЦ! Всё распределено правильно! ✨🚀`, false);
         }
     }
 
-    function updateMessage(msg, isError) {
-        const msgContainer = document.getElementById("messageArea");
-        if (!msg) {
-            msgContainer.innerHTML = `<div class="message">⭐ Сопоставь все действия с героями! ⭐</div>`;
-            return;
-        }
-        const bgColor = isError ? "#ffd1b3" : "#cbe6aa";
-        const borderColor = isError ? "#f28b5c" : "#78b83e";
-        msgContainer.innerHTML = `<div class="message" style="background: ${bgColor}; border-left: 8px solid ${borderColor};">${msg}</div>`;
-    }
-
-    // Полный сброс игры
     function resetGame() {
+        isRevealed = false; // Выключаем подсветку при полном сбросе
         customerItems = [];
         freelancerItems = [];
         platformItems = [];
         availableIds = actionsList.map(a => a.id);
         renderGame();
-        updateMessage("🔄 Игра сброшена! Соотнеси все действия заново.", false);
-        setTimeout(() => {
-            if(document.querySelector("#messageArea .message")?.innerText.includes("сброшена"))
-                updateMessage("", false);
-        }, 1800);
+        updateMessage("🔄 Игра сброшена! Соотнеси действия заново.", false);
+        setTimeout(() => updateMessage("", false), 1500);
     }
 
-    // Обработчики кнопок
+    function renderGame() {
+        renderSlotsForRole(customerSlotsDiv, customerItems, "customer");
+        renderSlotsForRole(freelancerSlotsDiv, freelancerItems, "freelancer");
+        renderSlotsForRole(platformSlotsDiv, platformItems, "platform");
+        renderAvailableCards();
+        
+        // Если мы находимся в режиме проверки, восстанавливаем цвета после перерисовки
+        if (isRevealed) {
+            applyHighlights();
+        }
+    }
+
     checkBtn.addEventListener("click", checkAllMatches);
     resetBtn.addEventListener("click", resetGame);
 
-    // Инициализация игры
     renderGame();
 </script>
 </body>
